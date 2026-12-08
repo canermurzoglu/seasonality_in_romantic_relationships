@@ -1,0 +1,581 @@
+# Topics. Validated by cuffing.config.models.Topic.
+#
+# entity_mid: Google Knowledge Graph id (/m/... or /g/...), resolved in Phase 1 with the API's
+#   getTopTopics method; NONE = no suitable entity, keyword mode.
+# keywords: per-language fallback queries. Used for keyword-mode topics (one OR-expression of
+#   all keywords of a country's languages) and for the keyword-vs-entity check.
+#   Every topic needs every language used by a pilot country: de nl en pl pt es tr ar id hi ja.
+#   Keyword fallbacks are hand-written drafts.
+# Families:
+#   formation, dissolution        relationship topics under test
+#   control_climate               positive controls, should flip phase between hemispheres
+#   control_calendar              positive controls, fixed-date, should NOT flip
+#   placebo                       mundane topics; their seasonality is the null (>= 15)
+#   anchor                        common-scale reference for bridge requests
+
+topics:
+  # ---------------------------------------------------------------- formation
+  - id: online_dating
+    family: formation
+    label: Online dating
+    entity_mid: /m/016qgq
+    keywords:
+      de: [online dating, partnersuche]
+      nl: [online daten, datingsite]
+      en: [online dating]
+      pl: [randki online, portal randkowy]
+      pt: [namoro online, site de relacionamento]
+      es: [citas en línea, citas online]
+      tr: [online arkadaşlık, arkadaşlık sitesi]
+      ar: [مواقع تعارف, تعارف]
+      id: [kencan online, situs kencan]
+      hi: [ऑनलाइन डेटिंग, online dating]
+      ja: [婚活サイト, 出会い系]
+
+  - id: dating_app
+    family: formation
+    label: Dating app
+    entity_mid: /g/11c2j1_l0q
+    keywords:
+      de: [dating app]
+      nl: [datingapp, dating app]
+      en: [dating app]
+      pl: [aplikacja randkowa]
+      pt: [app de namoro, aplicativo de namoro]
+      es: [app de citas, aplicación de citas]
+      tr: [arkadaşlık uygulaması]
+      ar: [تطبيق تعارف]
+      id: [aplikasi kencan]
+      hi: [डेटिंग ऐप, dating app]
+      ja: [マッチングアプリ]
+
+  - id: tinder
+    family: formation
+    label: Tinder
+    entity_mid: /m/0wfqsst
+    keywords:
+      de: [tinder]
+      nl: [tinder]
+      en: [tinder]
+      pl: [tinder]
+      pt: [tinder]
+      es: [tinder]
+      tr: [tinder]
+      ar: [tinder, تيندر]
+      id: [tinder]
+      hi: [tinder]
+      ja: [tinder, ティンダー]
+
+  - id: first_date
+    family: formation
+    label: First date
+    entity_mid: NONE
+    keywords:
+      de: [erstes date]
+      nl: [eerste date]
+      en: [first date]
+      pl: [pierwsza randka]
+      pt: [primeiro encontro]
+      es: [primera cita]
+      tr: [ilk buluşma]
+      ar: [الموعد الأول]
+      id: [kencan pertama]
+      hi: [पहली डेट, first date]
+      ja: [初デート]
+
+  - id: crush
+    family: formation
+    label: Crush (infatuation)
+    entity_mid: /m/025tv8s
+    keywords:
+      de: [verknallt, schwarm]
+      nl: [verliefd op, crush]
+      en: [crush on]
+      pl: [zauroczenie]
+      pt: [crush]
+      es: [crush, me gusta alguien]
+      tr: [hoşlanmak]
+      ar: [معجب بشخص]
+      id: [naksir, gebetan]
+      hi: [क्रश, crush]
+      ja: [片思い]
+
+  - id: boyfriend
+    family: formation
+    label: Boyfriend
+    entity_mid: /m/02rbt0
+    keywords:
+      de: [fester freund]
+      nl: [vriendje]
+      en: [boyfriend]
+      pl: [mój chłopak]
+      pt: [namorado]
+      es: [novio]
+      tr: [erkek arkadaş, sevgili]
+      ar: [حبيب]
+      id: [pacar]
+      hi: [बॉयफ्रेंड, boyfriend]
+      ja: [彼氏]
+    notes: "Narrowed: de 'fester Freund', pl 'mój chłopak'. id 'pacar' and ar 'حبيب' remain ambiguous; prefer entity mode."
+
+  - id: girlfriend
+    family: formation
+    label: Girlfriend
+    entity_mid: /m/08gj26
+    keywords:
+      de: [feste freundin]
+      nl: [vriendin]
+      en: [girlfriend]
+      pl: [moja dziewczyna]
+      pt: [namorada]
+      es: [novia]
+      tr: [kız arkadaş]
+      ar: [حبيبة]
+      id: [pacar wanita]
+      hi: [गर्लफ्रेंड, girlfriend]
+      ja: [彼女]
+    notes: "Narrowed: de 'feste Freundin', pl 'moja dziewczyna'. ja '彼女' (also 'she') has no clean narrowing; prefer entity mode."
+
+  - id: falling_in_love
+    family: formation
+    label: Falling in love
+    entity_mid: /m/0580q9
+    keywords:
+      de: [verliebt]
+      nl: [verliefd]
+      en: [falling in love, in love]
+      pl: [zakochać się]
+      pt: [apaixonado, apaixonada]
+      es: [enamorado, enamorada]
+      tr: [aşık olmak]
+      ar: [الوقوع في الحب]
+      id: [jatuh cinta]
+      hi: [प्यार हो गया, pyar]
+      ja: [恋愛]
+
+  # ---------------------------------------------------------------- dissolution
+  - id: breakup
+    family: dissolution
+    label: Breakup
+    entity_mid: /m/02kxsb
+    keywords:
+      de: [trennung, schluss machen]
+      nl: [relatie beëindigen, uit elkaar]
+      en: [breakup, break up]
+      pl: [rozstanie]
+      pt: [término de namoro, terminar namoro]
+      es: [ruptura amorosa, terminar con mi pareja]
+      tr: [ayrılık]
+      ar: [انفصال]
+      id: [putus cinta]
+      hi: [ब्रेकअप, breakup]
+      ja: [別れ]
+
+  - id: divorce
+    family: dissolution
+    label: Divorce
+    entity_mid: /m/0b03h
+    keywords:
+      de: [scheidung]
+      nl: [scheiding]
+      en: [divorce]
+      pl: [rozwód]
+      pt: [divórcio]
+      es: [divorcio]
+      tr: [boşanma]
+      ar: [طلاق]
+      id: [perceraian, cerai]
+      hi: [तलाक, divorce]
+      ja: [離婚]
+
+  - id: divorce_lawyer
+    family: dissolution
+    label: Divorce lawyer
+    entity_mid: /m/0j6023j
+    keywords:
+      de: [scheidungsanwalt, anwalt scheidung]
+      nl: [scheidingsadvocaat, advocaat scheiding]
+      en: [divorce lawyer, divorce attorney]
+      pl: [adwokat rozwód]
+      pt: [advogado divórcio]
+      es: [abogado divorcio]
+      tr: [boşanma avukatı]
+      ar: [محامي طلاق]
+      id: [pengacara perceraian]
+      hi: [तलाक वकील, divorce lawyer]
+      ja: [離婚 弁護士]
+
+  - id: heartbreak
+    family: dissolution
+    label: Heartbreak
+    entity_mid: /m/09ytqj
+    keywords:
+      de: [liebeskummer]
+      nl: [liefdesverdriet]
+      en: [heartbreak, broken heart]
+      pl: [złamane serce]
+      pt: [coração partido]
+      es: [corazón roto, desamor]
+      tr: [kalp kırıklığı]
+      ar: [قلب مكسور]
+      id: [patah hati]
+      hi: [दिल टूटना, heartbreak]
+      ja: [失恋]
+
+  - id: infidelity
+    family: dissolution
+    label: Infidelity
+    entity_mid: /g/11b6s3v9jy
+    keywords:
+      de: [fremdgehen]
+      nl: [vreemdgaan]
+      en: [cheating partner, infidelity]
+      pl: [zdrada]
+      pt: [traição]
+      es: [infidelidad]
+      tr: [aldatma]
+      ar: [خيانة زوجية]
+      id: [selingkuh]
+      hi: [बेवफाई]
+      ja: [浮気]
+
+  - id: get_over_ex
+    family: dissolution
+    label: Getting over an ex
+    entity_mid: NONE
+    keywords:
+      de: [ex vergessen]
+      nl: [ex vergeten]
+      en: [how to get over someone, get over ex]
+      pl: [jak zapomnieć o byłym]
+      pt: [como esquecer alguém]
+      es: [como olvidar a alguien]
+      tr: [eski sevgiliyi unutmak]
+      ar: [كيف انسى شخص]
+      id: [cara move on]
+      hi: [एक्स को कैसे भूलें, how to move on]
+      ja: [元彼 忘れる, 元カノ 忘れる]
+    notes: "Likely keyword-only (no clean entity)."
+
+  # ---------------------------------------------------------------- control_climate
+  - id: ice_cream
+    family: control_climate
+    label: Ice cream
+    entity_mid: /m/0cxn2
+    keywords:
+      de: [eiscreme, eisdiele]
+      nl: [ijsje, ijs]
+      en: [ice cream]
+      pl: [lody]
+      pt: [sorvete]
+      es: [helado]
+      tr: [dondurma]
+      ar: [آيس كريم]
+      id: [es krim]
+      hi: [आइसक्रीम, ice cream]
+      ja: [アイスクリーム]
+
+  - id: sunscreen
+    family: control_climate
+    label: Sunscreen
+    entity_mid: /m/01r0j5
+    keywords:
+      de: [sonnencreme]
+      nl: [zonnebrand]
+      en: [sunscreen, sunblock]
+      pl: [krem z filtrem]
+      pt: [protetor solar]
+      es: [protector solar]
+      tr: [güneş kremi]
+      ar: [واقي الشمس]
+      id: [sunscreen, tabir surya]
+      hi: [सनस्क्रीन, sunscreen]
+      ja: [日焼け止め]
+
+  - id: influenza
+    family: control_climate
+    label: Influenza
+    entity_mid: /m/0cycc
+    keywords:
+      de: [grippe]
+      nl: [griep]
+      en: [flu, influenza]
+      pl: [grypa]
+      pt: [gripe]
+      es: [gripe]
+      tr: [grip]
+      ar: [انفلونزا]
+      id: [flu]
+      hi: [फ्लू, flu]
+      ja: [インフルエンザ]
+    notes: "COVID-19 waves in late 2021-2022 overlap; check against OxCGRT shock dates."
+
+  - id: air_conditioner
+    family: control_climate
+    label: Air conditioner
+    entity_mid: /g/1yqccwk9n
+    keywords:
+      de: [klimaanlage]
+      nl: [airco]
+      en: [air conditioner]
+      pl: [klimatyzacja]
+      pt: [ar condicionado]
+      es: [aire acondicionado]
+      tr: [klima]
+      ar: [تكييف]
+      id: [ac rumah, pendingin ruangan]
+      hi: [एसी, ac]
+      ja: [エアコン]
+
+  - id: swimming_pool
+    family: control_climate
+    label: Swimming pool
+    entity_mid: /m/0b_rs
+    keywords:
+      de: [freibad]
+      nl: [zwembad]
+      en: [swimming pool]
+      pl: [basen]
+      pt: [piscina]
+      es: [piscina, pileta]
+      tr: [havuz]
+      ar: [حمام سباحة]
+      id: [kolam renang]
+      hi: [स्विमिंग पूल, swimming pool]
+      ja: [市民プール, プール 営業]
+
+  - id: space_heater
+    family: control_climate
+    label: Space heater
+    entity_mid: /m/03qhv5
+    keywords:
+      de: [heizlüfter]
+      nl: [kachel]
+      en: [space heater, heater]
+      pl: [farelka, grzejnik elektryczny]
+      pt: [aquecedor]
+      es: [estufa, calefactor]
+      tr: [soba]
+      ar: [دفاية]
+      id: [pemanas ruangan]
+      hi: [हीटर, heater]
+      ja: [ヒーター]
+    notes: "Winter-peaking counterpart to the summer-peaking controls."
+
+  # ---------------------------------------------------------------- control_calendar
+  - id: christmas_tree
+    family: control_calendar
+    label: Christmas tree
+    entity_mid: /m/025nd
+    keywords:
+      de: [weihnachtsbaum]
+      nl: [kerstboom]
+      en: [christmas tree]
+      pl: [choinka]
+      pt: [árvore de natal]
+      es: [árbol de navidad]
+      tr: [yılbaşı ağacı]
+      ar: [شجرة الكريسماس]
+      id: [pohon natal]
+      hi: [क्रिसमस ट्री, christmas tree]
+      ja: [クリスマスツリー]
+
+  - id: gift_ideas
+    family: control_calendar
+    label: Gift ideas
+    entity_mid: /m/0d84n
+    keywords:
+      de: [geschenkideen]
+      nl: [cadeau ideeën]
+      en: [gift ideas]
+      pl: [pomysł na prezent]
+      pt: [ideias de presente]
+      es: [ideas de regalo]
+      tr: [hediye]
+      ar: [هدايا]
+      id: [kado]
+      hi: [उपहार, gift ideas]
+      ja: [プレゼント]
+
+  - id: black_friday
+    family: control_calendar
+    label: Black Friday
+    entity_mid: /m/0200gn
+    keywords:
+      de: [black friday]
+      nl: [black friday]
+      en: [black friday]
+      pl: [black friday]
+      pt: [black friday]
+      es: [black friday]
+      tr: [black friday, efsane cuma]
+      ar: [بلاك فرايدي, الجمعة البيضاء]
+      id: [black friday]
+      hi: [black friday]
+      ja: [ブラックフライデー]
+
+  - id: new_year_resolution
+    family: control_calendar
+    label: New Year's resolution
+    entity_mid: /m/0282ft
+    keywords:
+      de: [gute vorsätze]
+      nl: [goede voornemens]
+      en: [new year's resolutions]
+      pl: [postanowienia noworoczne]
+      pt: [metas para o ano novo]
+      es: [propósitos de año nuevo]
+      tr: [yeni yıl hedefleri]
+      ar: [قرارات السنة الجديدة]
+      id: [resolusi tahun baru]
+      hi: [नए साल के संकल्प, new year resolution]
+      ja: [新年の抱負]
+
+  - id: calendar
+    family: control_calendar
+    label: Calendar
+    entity_mid: /m/01mzw
+    keywords:
+      de: [kalender]
+      nl: [kalender]
+      en: [calendar]
+      pl: [kalendarz]
+      pt: [calendário]
+      es: [calendario]
+      tr: [takvim]
+      ar: [تقويم]
+      id: [kalender]
+      hi: [कैलेंडर, calendar]
+      ja: [カレンダー]
+    notes: "Peaks at the Gregorian year change everywhere. Replaces back_to_school, which flips with hemisphere."
+
+  # ---------------------------------------------------------------- placebo
+  - id: password
+    family: placebo
+    label: Password
+    entity_mid: /m/0626t
+    keywords: {de: [passwort], nl: [wachtwoord], en: [password], pl: [hasło], pt: [senha], es: [contraseña], tr: [şifre], ar: [كلمة السر], id: [kata sandi], hi: [पासवर्ड, password], ja: [パスワード]}
+
+  - id: pdf
+    family: placebo
+    label: PDF
+    entity_mid: /m/0600q
+    keywords: {de: [pdf], nl: [pdf], en: [pdf], pl: [pdf], pt: [pdf], es: [pdf], tr: [pdf], ar: [pdf], id: [pdf], hi: [pdf], ja: [pdf]}
+
+  - id: phone_charger
+    family: placebo
+    label: Phone charger
+    entity_mid: /m/0892cv
+    keywords: {de: [ladekabel], nl: [oplader], en: [phone charger], pl: [ładowarka], pt: [carregador], es: [cargador], tr: [şarj aleti], ar: [شاحن], id: [charger], hi: [चार्जर, charger], ja: [充電器]}
+
+  - id: toothbrush
+    family: placebo
+    label: Toothbrush
+    entity_mid: /m/012xff
+    keywords: {de: [zahnbürste], nl: [tandenborstel], en: [toothbrush], pl: [szczoteczka do zębów], pt: [escova de dente], es: [cepillo de dientes], tr: [diş fırçası], ar: [فرشاة أسنان], id: [sikat gigi], hi: [टूथब्रश, toothbrush], ja: [歯ブラシ]}
+
+  - id: screwdriver
+    family: placebo
+    label: Screwdriver
+    entity_mid: /m/01bms0
+    keywords: {de: [schraubendreher], nl: [schroevendraaier], en: [screwdriver], pl: [śrubokręt], pt: [chave de fenda], es: [destornillador], tr: [tornavida], ar: [مفك], id: [obeng], hi: [पेचकस, screwdriver], ja: [プラスドライバー]}
+
+  - id: keyboard
+    family: placebo
+    label: Computer keyboard
+    entity_mid: /g/122l35w1
+    keywords: {de: [tastatur], nl: [toetsenbord], en: [keyboard], pl: [klawiatura], pt: [teclado], es: [teclado], tr: [klavye], ar: [كيبورد], id: [keyboard], hi: [कीबोर्ड, keyboard], ja: [キーボード]}
+
+  - id: light_bulb
+    family: placebo
+    label: Light bulb
+    entity_mid: /m/0cpk7
+    keywords: {de: [glühbirne], nl: [gloeilamp], en: [light bulb], pl: [żarówka], pt: [lâmpada], es: [bombilla, foco], tr: [ampul], ar: [لمبة], id: [bohlam, lampu], hi: [बल्ब, bulb], ja: [電球]}
+    notes: "Possible weak daylight seasonality; keep an eye on it in Phase 2."
+
+  - id: scissors
+    family: placebo
+    label: Scissors
+    entity_mid: /m/01lsmm
+    keywords: {de: [schere], nl: [schaar], en: [scissors], pl: [nożyczki], pt: [tesoura], es: [tijeras], tr: [makas], ar: [مقص], id: [gunting], hi: [कैंची, scissors], ja: [ハサミ]}
+
+  - id: email
+    family: placebo
+    label: Email
+    entity_mid: /m/02nf_
+    keywords: {de: [e-mail], nl: [e-mail], en: [email], pl: [e-mail], pt: [e-mail], es: [correo electrónico], tr: [e-posta], ar: [بريد الكتروني], id: [email], hi: [ईमेल, email], ja: [メール]}
+
+  - id: wifi
+    family: placebo
+    label: Wi-Fi
+    entity_mid: /m/0h4d9
+    keywords: {de: [wlan], nl: [wifi], en: [wifi], pl: [wifi], pt: [wifi], es: [wifi], tr: [wifi], ar: [واي فاي], id: [wifi], hi: [वाईफाई, wifi], ja: [wifi, ワイファイ]}
+
+  - id: map
+    family: placebo
+    label: Map
+    entity_mid: /m/04_tb
+    keywords: {de: [landkarte], nl: [kaart], en: [map], pl: [mapa], pt: [mapa], es: [mapa], tr: [harita], ar: [خريطة], id: [peta], hi: [नक्शा, map], ja: [地図]}
+
+  - id: printer
+    family: placebo
+    label: Printer
+    entity_mid: /m/01m4t
+    keywords: {de: [drucker], nl: [printer], en: [printer], pl: [drukarka], pt: [impressora], es: [impresora], tr: [yazıcı], ar: [طابعة], id: [printer], hi: [प्रिंटर, printer], ja: [プリンター]}
+
+  - id: battery
+    family: placebo
+    label: Battery
+    entity_mid: /m/01c0z
+    keywords: {de: [batterie], nl: [batterij], en: [battery], pl: [bateria], pt: [bateria], es: [batería], tr: [pil], ar: [بطارية], id: [baterai], hi: [बैटरी, battery], ja: [電池]}
+
+  - id: usb
+    family: placebo
+    label: USB
+    entity_mid: /m/07wcf
+    keywords: {de: [usb], nl: [usb], en: [usb], pl: [usb], pt: [usb], es: [usb], tr: [usb], ar: [usb], id: [usb], hi: [usb], ja: [usb]}
+
+  - id: toilet_paper
+    family: placebo
+    label: Toilet paper
+    entity_mid: /m/09gtd
+    keywords: {de: [toilettenpapier], nl: [wc papier], en: [toilet paper], pl: [papier toaletowy], pt: [papel higiênico], es: [papel higiénico], tr: [tuvalet kağıdı], ar: [ورق تواليت], id: [tisu toilet], hi: [टॉयलेट पेपर, toilet paper], ja: [トイレットペーパー]}
+
+  - id: plumber
+    family: placebo
+    label: Plumber
+    entity_mid: /m/01jp58
+    keywords: {de: [klempner], nl: [loodgieter], en: [plumber], pl: [hydraulik], pt: [encanador], es: [plomero], tr: [tesisatçı], ar: [سباك], id: [tukang ledeng], hi: [प्लंबर, plumber], ja: [水道修理]}
+
+  - id: dictionary
+    family: placebo
+    label: Dictionary
+    entity_mid: /m/026n0
+    keywords: {de: [wörterbuch], nl: [woordenboek], en: [dictionary], pl: [słownik], pt: [dicionário], es: [diccionario], tr: [sözlük], ar: [قاموس], id: [kamus], hi: [शब्दकोश, dictionary], ja: [辞書]}
+    notes: "School-term sensitive. Phase 2 should report the null with and without school-linked placebos."
+
+  - id: calculator
+    family: placebo
+    label: Calculator
+    entity_mid: /m/024d2
+    keywords: {de: [taschenrechner], nl: [rekenmachine], en: [calculator], pl: [kalkulator], pt: [calculadora], es: [calculadora], tr: [hesap makinesi], ar: [آلة حاسبة], id: [kalkulator], hi: [कैलकुलेटर, calculator], ja: [電卓]}
+    notes: "School-term sensitive. Phase 2 should report the null with and without school-linked placebos."
+
+  # ---------------------------------------------------------------- anchor
+  - id: google_translate
+    family: anchor
+    label: Google Translate
+    entity_mid: /m/025sndk
+    keywords:
+      de: [google übersetzer]
+      nl: [google vertalen]
+      en: [google translate]
+      pl: [tłumacz google]
+      pt: [google tradutor]
+      es: [traductor de google]
+      tr: [google çeviri]
+      ar: [ترجمة جوجل]
+      id: [google terjemahan]
+      hi: [गूगल ट्रांसलेट, google translate]
+      ja: [google 翻訳]
+    notes: "Chosen for high volume in every pilot country; its seasonal strength must be low (checked in Phase 1)."

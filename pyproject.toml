@@ -1,0 +1,54 @@
+[project]
+name = "cuffing"
+version = "0.1.0"
+description = "Is search interest in romantic relationship formation and dissolution seasonal? A pre-registered Google Trends analysis in 14 countries"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Caner Murzoğlu", email = "63003544+canermurzoglu@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "astral>=3.2",
+    "duckdb>=1.5.6",
+    "hijridate>=2.6.0",
+    "holidays>=0.106",
+    "lunardate>=0.3.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.0.6",
+    "pyarrow>=26.0.0",
+    "pydantic>=2.14.1",
+    "python-dateutil>=2.9.0.post0",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "scipy>=1.17.1",
+    "statsmodels>=0.15.0",
+    "tenacity>=9.2.1",
+]
+
+[project.scripts]
+cuffing = "cuffing.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

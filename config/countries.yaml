@@ -1,0 +1,206 @@
+# Pilot countries. Validated by cuffing.config.models.Country.
+#
+# lat/lon: population-weighted centroid of all GeoNames cities15000 places in the country
+#   (recomputed in Phase 1; `centroid_source`). Used for daylight and to mark
+#   tropical countries (ID, IN), which are left out of the hemisphere comparisons. For
+#   countries with a large north-south extent (US, BR, AU, IN) one point is a poor summary of
+#   the climate people experience.
+# koppen: Köppen-Geiger class under which the plurality of the population lives (Beck et al.
+#   2018 rules). Checked in Phase 1 against population shares computed from 8 weather points per
+#   country (data/interim/koppen_population_shares.csv): BR changed Cwa -> Aw; US and
+#   IN kept although the computed plurality differs (US: ERA5 grid cell for New York is 1.7 °C
+#   colder than the NOAA station normal, pushing it from Cfa to Dfa; IN: no weather point in the
+#   Ganges plain). Use the share file, not this single class, as a covariate.
+# google_share_pct: StatCounter Global Stats, search engine market share, all platforms,
+#   September 2026, accessed 2026-10-18. URLs are listed in docs/sources.md.
+# google_share_flag: "ok" if share >= settings.quality.min_google_share_pct, else "low".
+# calendar_group: dominant festival calendar (descriptive).
+
+countries:
+  - iso2: DE
+    name: Germany
+    hemisphere: N
+    lat: 51.04
+    lon: 9.41
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [de]
+    koppen: Cfb
+    calendar_group: western_christian
+    google_share_pct: 87.84
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: NL
+    name: Netherlands
+    hemisphere: N
+    lat: 52.09
+    lon: 5.21
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [nl]
+    koppen: Cfb
+    calendar_group: western_christian
+    google_share_pct: 89.14
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: GB
+    name: United Kingdom
+    hemisphere: N
+    lat: 52.53
+    lon: -1.36
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [en]
+    koppen: Cfb
+    calendar_group: western_christian
+    google_share_pct: 91.39
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: US
+    name: United States
+    hemisphere: N
+    lat: 38.70
+    lon: -93.77
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [en, es]
+    koppen: Cfa
+    calendar_group: western_christian
+    google_share_pct: 85.19
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: PL
+    name: Poland
+    hemisphere: N
+    lat: 51.79
+    lon: 19.32
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [pl]
+    koppen: Dfb
+    calendar_group: western_christian
+    google_share_pct: 89.56
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: BR
+    name: Brazil
+    hemisphere: S
+    lat: -17.22
+    lon: -45.76
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [pt]
+    koppen: Aw
+    calendar_group: western_christian
+    google_share_pct: 88.41
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+    notes: "Valentine's Day is celebrated on 12 June (Dia dos Namorados), not 14 February."
+
+  - iso2: AR
+    name: Argentina
+    hemisphere: S
+    lat: -32.98
+    lon: -61.31
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [es]
+    koppen: Cfa
+    calendar_group: western_christian
+    google_share_pct: 93.82
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: AU
+    name: Australia
+    hemisphere: S
+    lat: -33.62
+    lon: 144.88
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [en]
+    koppen: Cfa
+    calendar_group: western_christian
+    google_share_pct: 87.90
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+    notes: "Centroid falls inland (semi-arid); most people live in coastal Cfa/Cfb/Csa cities."
+
+  - iso2: ZA
+    name: South Africa
+    hemisphere: S
+    lat: -28.41
+    lon: 27.06
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [en]
+    koppen: Cwb
+    calendar_group: western_christian
+    google_share_pct: 91.75
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+    notes: "English only; Afrikaans and isiZulu queries are not covered by keyword fallbacks."
+
+  - iso2: TR
+    name: Turkey
+    hemisphere: N
+    lat: 39.57
+    lon: 32.13
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [tr]
+    koppen: Csa
+    calendar_group: islamic
+    google_share_pct: 73.42
+    google_share_flag: low
+    google_share_source: statcounter_2026_09
+
+  - iso2: EG
+    name: Egypt
+    hemisphere: N
+    lat: 29.83
+    lon: 31.23
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [ar]
+    koppen: BWh
+    calendar_group: islamic
+    google_share_pct: 96.41
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+
+  - iso2: ID
+    name: Indonesia
+    hemisphere: S
+    lat: -4.80
+    lon: 109.56
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [id]
+    koppen: Am
+    calendar_group: islamic
+    google_share_pct: 92.26
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+    notes: "Equatorial; climate seasonality is wet/dry, not temperature. Hemisphere label is nominal."
+
+  - iso2: IN
+    name: India
+    hemisphere: N
+    lat: 21.06
+    lon: 78.41
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [en, hi]
+    koppen: Cwa
+    calendar_group: hindu
+    google_share_pct: 96.63
+    google_share_flag: ok
+    google_share_source: statcounter_2026_09
+    notes: "Many Hindi-speaking users search in English or romanised Hindi."
+
+  - iso2: JP
+    name: Japan
+    hemisphere: N
+    lat: 35.56
+    lon: 137.03
+    centroid_source: "GeoNames cities15000 population-weighted centroid (downloaded 2026-10-18)"
+    languages: [ja]
+    koppen: Cfa
+    calendar_group: east_asian
+    google_share_pct: 59.27
+    google_share_flag: low
+    google_share_source: statcounter_2026_09
+    notes: "Bing 31.41% in Sep 2026 (StatCounter); Yahoo! Japan search is Google-powered."

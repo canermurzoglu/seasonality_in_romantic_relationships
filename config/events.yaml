@@ -1,0 +1,316 @@
+# Events that might shift search attention. Validated by cuffing.config.models.Event.
+#
+# Schema (one entry per event):
+#   id                  snake_case, unique
+#   name                human-readable name
+#   type                holiday | religious | school | commercial | shock
+#   countries           "all" or a list of ISO2 codes from countries.yaml
+#   exclude_countries   ISO2 codes removed from `countries` (optional)
+#   rule                how to compute the start date for a given year; `kind` is one of
+#                         fixed          {month, day}
+#                         easter_offset  {offset_days, church: western|orthodox}
+#                         nth_weekday    {month, weekday, n (1..5, or -1 for last), offset_days}
+#                         hijri          {month, day}          Islamic (Umm al-Qura) calendar
+#                         chinese_lunar  {month, day}          Chinese lunisolar calendar
+#                         holidays_lib   {name}                match on the `holidays` package
+#                         explicit       {dates: [...]}        list of start dates
+#                         fixed_range    {start: {month, day}, end: {month, day}}  yearly range,
+#                                        end inclusive, wraps into the next year if end < start
+#                         ranges         {ranges: [[start, end], ...]}  explicit ranges
+#                         openholidays   {name_pattern, weights, weights_source, exclude_groups}
+#                                        school holidays from openholidaysapi.org; the daily value
+#                                        is the population share of the weighted units on holiday
+#                         oxcgrt         {index}               OxCGRT national index / 100
+#                         by_country     {rules: {ISO2: rule}} one rule per country
+#                         todo           {source}              not yet specified
+#                       Every rule accepts `offset_days` (default 0) and `precision`:
+#                         exact (default), official_regional, official_national, or typical
+#                         (recurring approximate dates; regional variation about +-2 weeks).
+#   duration_days       length of the event in days (default 1)
+#   expected_direction  up | down | none | unknown: expected effect on `topics_affected`
+#   topics_affected     topic families or topic ids (optional)
+#   source              where the date rule comes from
+#   notes               free text (optional)
+# Hijri dates are computed astronomically; local observance can differ by ±1 day, which is
+# below weekly resolution.
+
+events:
+  # ---------------------------------------------------------------- romantic / commercial
+  - id: valentines_day
+    name: Valentine's Day
+    type: commercial
+    countries: all
+    exclude_countries: [BR]
+    rule: {kind: fixed, month: 2, day: 14}
+    expected_direction: up
+    topics_affected: [formation]
+    source: fixed date
+    notes: "Observed weakly in TR, EG, ID, IN; in JP women give gifts (reciprocated on White Day)."
+
+  - id: dia_dos_namorados
+    name: Dia dos Namorados
+    type: commercial
+    countries: [BR]
+    rule: {kind: fixed, month: 6, day: 12}
+    expected_direction: up
+    topics_affected: [formation]
+    source: fixed date
+    notes: "Brazil's Valentine's Day. A June romantic peak in the Southern winter separates the calendar from the climate explanation."
+
+  - id: white_day
+    name: White Day
+    type: commercial
+    countries: [JP]
+    rule: {kind: fixed, month: 3, day: 14}
+    expected_direction: up
+    topics_affected: [formation]
+    source: fixed date
+
+  - id: christmas_eve_jp
+    name: Christmas Eve (couples' holiday)
+    type: commercial
+    countries: [JP]
+    rule: {kind: fixed, month: 12, day: 24}
+    expected_direction: up
+    topics_affected: [formation]
+    source: fixed date
+    notes: "In Japan Christmas Eve is a date night, not a family holiday."
+
+  - id: singles_day
+    name: Singles' Day
+    type: commercial
+    countries: all
+    rule: {kind: fixed, month: 11, day: 11}
+    expected_direction: unknown
+    topics_affected: [formation]
+    source: fixed date
+
+  - id: black_friday
+    name: Black Friday
+    type: commercial
+    countries: all
+    rule: {kind: nth_weekday, month: 11, weekday: thursday, n: 4, offset_days: 1}
+    expected_direction: up
+    topics_affected: [black_friday, gift_ideas]
+    source: "Day after US Thanksgiving (4th Thursday of November)"
+
+  # ---------------------------------------------------------------- Gregorian holidays
+  - id: christmas
+    name: Christmas
+    type: holiday
+    countries: all
+    rule: {kind: fixed, month: 12, day: 24}
+    duration_days: 3
+    expected_direction: unknown
+    topics_affected: [formation, dissolution, christmas_tree, gift_ideas]
+    source: fixed date
+    notes: "Public holiday only in the Christian-calendar pilot countries; marks the year end elsewhere."
+
+  - id: new_year
+    name: New Year
+    type: holiday
+    countries: all
+    rule: {kind: fixed, month: 12, day: 31}
+    duration_days: 2
+    expected_direction: unknown
+    topics_affected: [formation, dissolution, new_year_resolution, calendar]
+    source: fixed date
+
+  - id: easter
+    name: Easter (Western)
+    type: religious
+    countries: [DE, NL, GB, US, PL, BR, AR, AU, ZA]
+    rule: {kind: easter_offset, offset_days: -2, church: western}
+    duration_days: 4
+    expected_direction: unknown
+    source: "Computed with dateutil.easter (Good Friday to Easter Monday)"
+
+  - id: carnival_br
+    name: Carnaval
+    type: holiday
+    countries: [BR]
+    rule: {kind: easter_offset, offset_days: -50, church: western}
+    duration_days: 4
+    expected_direction: unknown
+    topics_affected: [formation]
+    source: "Saturday to Shrove Tuesday (Easter - 50 to Easter - 47)"
+
+  - id: golden_week_jp
+    name: Golden Week
+    type: holiday
+    countries: [JP]
+    rule: {kind: fixed, month: 4, day: 29}
+    duration_days: 7
+    expected_direction: unknown
+    source: "Showa Day (29 Apr) to Children's Day (5 May)"
+
+  - id: obon_jp
+    name: Obon
+    type: holiday
+    countries: [JP]
+    rule: {kind: fixed, month: 8, day: 13}
+    duration_days: 4
+    expected_direction: unknown
+    source: "Common (solar-calendar) observance 13 to 16 August"
+
+  # ---------------------------------------------------------------- moving religious / lunar
+  - id: ramadan
+    name: Ramadan
+    type: religious
+    countries: [TR, EG, ID]
+    rule: {kind: hijri, month: 9, day: 1}
+    duration_days: 29
+    expected_direction: down
+    topics_affected: [formation]
+    source: "1 Ramadan (Umm al-Qura) via hijridate"
+
+  - id: eid_al_fitr
+    name: Eid al-Fitr
+    type: religious
+    countries: [TR, EG, ID]
+    rule: {kind: hijri, month: 10, day: 1}
+    duration_days: 3
+    expected_direction: unknown
+    source: "1 Shawwal (Umm al-Qura) via hijridate"
+
+  - id: eid_al_adha
+    name: Eid al-Adha
+    type: religious
+    countries: [TR, EG, ID]
+    rule: {kind: hijri, month: 12, day: 10}
+    duration_days: 4
+    expected_direction: unknown
+    source: "10 Dhu al-Hijjah (Umm al-Qura) via hijridate"
+
+  - id: lunar_new_year
+    name: Lunar New Year
+    type: religious
+    countries: [ID, JP]
+    rule: {kind: chinese_lunar, month: 1, day: 1}
+    duration_days: 2
+    expected_direction: unknown
+    source: "1st day of 1st lunar month via lunardate"
+    notes: "Public holiday in ID (Imlek). JP has used the Gregorian New Year since 1873, so JP acts as a negative control."
+
+  - id: diwali
+    name: Diwali
+    type: religious
+    countries: [IN]
+    rule:
+      kind: explicit
+      dates: [2021-11-04, 2022-10-24, 2023-11-12, 2024-10-31, 2025-10-20, 2026-11-08]
+    duration_days: 5
+    expected_direction: unknown
+    topics_affected: [formation, gift_ideas]
+    source: "Main Diwali day; all six dates match holidays.IN (holidays 0.106), checked 2026-10-18"
+    notes: "2024: holiday observed on 31 Oct or 1 Nov depending on the state."
+
+  # ---------------------------------------------------------------- school
+  # Main (summer) break per country. In the Southern hemisphere this is Dec-Feb.
+  - id: school_summer_break
+    name: School summer break
+    type: school
+    countries: all
+    rule:
+      kind: by_country
+      rules:
+        DE:
+          kind: openholidays
+          name_pattern: "^summer holidays"
+          precision: official_regional
+          exclude_groups: [DE-MV-BBS]  # vocational schools in MV; general schools are DE-MV-ABS
+          weights_source: "Destatis, population by Land on 31.12.2025 (Zensus 2022 basis)"
+          weights:
+            DE-BW: 0.13465
+            DE-BY: 0.15869
+            DE-BE: 0.04434
+            DE-BB: 0.03057
+            DE-HB: 0.00847
+            DE-HH: 0.02240
+            DE-HE: 0.07522
+            DE-MV: 0.01885
+            DE-NI: 0.09586
+            DE-NW: 0.21549
+            DE-RP: 0.04940
+            DE-SL: 0.01207
+            DE-SN: 0.04824
+            DE-ST: 0.02540
+            DE-SH: 0.03545
+            DE-TH: 0.02491
+        NL:
+          kind: openholidays
+          name_pattern: "^summer holidays"
+          precision: official_regional
+          weights_source: >-
+            GeoNames cities15000 population of the 154 municipalities matched by name to the
+            OpenHolidays region lists (2022); approximate
+          weights: {NL-NO: 0.353, NL-MI: 0.374, NL-ZU: 0.273}
+        PL: {kind: openholidays, name_pattern: "^summer holidays", precision: official_national}
+        ZA: {kind: openholidays, name_pattern: "^summer break", precision: official_national}
+        TR:
+          kind: ranges
+          precision: official_national
+          ranges:  # day after the last school day .. day before the first (MEB calendars)
+            - [2022-06-25, 2022-09-11]
+            - [2023-06-17, 2023-09-10]
+            - [2024-06-15, 2024-09-08]
+            - [2025-06-21, 2025-09-07]
+            - [2026-06-27, 2026-09-13]
+        GB: {kind: fixed_range, start: {month: 7, day: 22}, end: {month: 9, day: 2}, precision: typical}
+        US: {kind: fixed_range, start: {month: 6, day: 15}, end: {month: 8, day: 15}, precision: typical}
+        JP: {kind: fixed_range, start: {month: 7, day: 20}, end: {month: 8, day: 31}, precision: typical}
+        EG: {kind: fixed_range, start: {month: 6, day: 1}, end: {month: 9, day: 20}, precision: typical}
+        ID: {kind: fixed_range, start: {month: 6, day: 24}, end: {month: 7, day: 14}, precision: typical}
+        IN: {kind: fixed_range, start: {month: 5, day: 15}, end: {month: 6, day: 30}, precision: typical}
+        BR: {kind: fixed_range, start: {month: 12, day: 20}, end: {month: 2, day: 5}, precision: typical}
+        AR: {kind: fixed_range, start: {month: 12, day: 20}, end: {month: 2, day: 28}, precision: typical}
+        AU: {kind: fixed_range, start: {month: 12, day: 20}, end: {month: 1, day: 28}, precision: typical}
+    expected_direction: unknown
+    source: >-
+      DE, NL, PL, ZA: OpenHolidays API (openholidaysapi.org, official school calendars), cached
+      in data/external/openholidays/. TR: MEB çalışma takvimleri 2021-22 … 2026-27. Typical
+      dates: GB gov.uk / local authorities (England and Wales, about 89% of the population);
+      US Pew Research Center 2023 (most districts start in August; no national calendar); JP
+      municipal boards of education (MEXT guidance); EG Ministry of Education (school year
+      starts late September); ID Kemendikbud (school year starts mid-July); IN state boards
+      (northern-state summer vacation); BR state secretariats; AR provincial calendars; AU
+      state education departments (2024 calendars). See docs/sources.md.
+    notes: >-
+      Precision differs by country (rule `precision`); analyses of school breaks should
+      prefer official_* countries. Shorter breaks (winter, Easter, autumn, semester) are not
+      modelled except the Southern mid-year break below.
+
+  # Southern-hemisphere mid-year (winter) break: falls in July like the Northern summer break,
+  # so it is needed to separate school holidays from climate in the hemisphere test.
+  - id: school_midyear_break
+    name: School mid-year (winter) break
+    type: school
+    countries: [BR, AR, AU, ZA]
+    rule:
+      kind: by_country
+      rules:
+        ZA: {kind: openholidays, name_pattern: "^winter break", precision: official_national}
+        AU: {kind: fixed_range, start: {month: 6, day: 29}, end: {month: 7, day: 14}, precision: typical}
+        AR: {kind: fixed_range, start: {month: 7, day: 10}, end: {month: 7, day: 24}, precision: typical}
+        BR: {kind: fixed_range, start: {month: 7, day: 8}, end: {month: 7, day: 26}, precision: typical}
+    expected_direction: unknown
+    source: >-
+      ZA: OpenHolidays API. AU: state education departments (2024: VIC 29 Jun-14 Jul, NSW 8-19
+      Jul, QLD 22 Jun-7 Jul). AR: Consejo Federal de Educación / provincial calendars (2024: two
+      blocs, 8-19 Jul and 15-26 Jul). BR: state secretariats (recesso escolar de julho).
+
+  # ---------------------------------------------------------------- shocks
+  - id: covid_restrictions
+    name: COVID-19 restrictions (stringency)
+    type: shock
+    countries: all
+    rule: {kind: oxcgrt, index: StringencyIndex}
+    expected_direction: unknown
+    source: >-
+      OxCGRT Stringency Index, national totals (github.com/OxCGRT/covid-policy-dataset,
+      data/timeseries_indices, CC BY 4.0), cached in data/external/oxcgrt/
+    notes: >-
+      Continuous 0..1 (index / 100), not a dummy. The dataset ends 2022-12-31; later weeks
+      are missing (NULL), not 0, so analyses use the variable for 2021-10 … 2022-12 only. The
+      window starts Oct 2021, so the late-2021 lockdowns (NL, DE) and the Omicron
+      wave fall inside it.

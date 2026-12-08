@@ -1,0 +1,86 @@
+# Global settings for the cuffing pipeline. Validated by cuffing.config.models.Settings.
+
+# Analysis window: 52 * years complete weeks ending at `end` (260 weeks < 5 calendar years, so
+# Google Trends returns weekly resolution). Frozen on 2026-10-18 at a month boundary: weeks
+# 2021-10-10 .. 2026-09-27, requested as 2021-10 .. 2026-09. `end: null` would mean "today";
+# change only with `cuffing freeze-window --force`.
+window:
+  years: 5
+  end: 2026-10-03
+  frequency: weekly
+  week_start: sunday  # Google Trends weeks run Sunday-Saturday
+
+# Each request is repeated this many times on different days; repeats are averaged in Phase 1.
+# Whether repeats 1..4 are pulled at all is decided by the repeat test below.
+repeat_pulls: 5
+repeat_min_days_apart: 1
+
+# Pre-registered repeat test: these series are re-pulled on the listed day offsets after day 0.
+# If any differs from day 0 in at least one week, repeats 1..repeat_pulls-1 are scheduled for all
+# primary series; otherwise n_pulls stays 1 and the CV criterion is not applicable.
+repeat_test:
+  countries: [DE, US, BR, JP, IN]
+  topics: [divorce, breakup, dating_app, ice_cream]
+  day_offsets: [1, 2]
+
+# Primary series are pulled one topic per request (full 0-100 resolution). Bridge
+# requests of up to `max_topics_per_request` topics plus the anchor estimate a common scale.
+# The anchor must be a topic id with family `anchor` in topics.yaml; its own seasonality is
+# checked in Phase 1.
+anchor_topic: google_translate
+max_topics_per_request: 4  # excluding the anchor
+
+# Data source: Google Trends Research API v1beta. The key is read
+# from the environment (.env, never committed), never from this file. A daily-quota 429 stops
+# the run cleanly; rerunning resumes where it stopped.
+backend_order: [official]
+backends:
+  official:
+    api: research_v1beta
+    base_url: https://trends.googleapis.com/trends/v1beta
+    env_key: GOOGLE_TRENDS_API_KEY
+    requests_per_minute: 20
+    daily_cap: 1500
+
+# Series-level quality thresholds (pre-registered).
+quality:
+  max_zero_share: 0.20
+  max_mean_cv: 0.25
+  min_distinct_values: 10
+  min_keyword_entity_r: 0.5
+  # Diagnostic only: split-half reliability of a 52-week profile (odd vs even
+  # years, Spearman-Brown). Below this, a low keyword-entity r is attributed to weak seasonality.
+  min_profile_reliability: 0.5
+  min_bridge_max: 10
+  min_google_share_pct: 80.0
+
+# Topic resolution via getTopTopics: one representative country per keyword language.
+resolution:
+  language_geo: {de: DE, nl: NL, en: GB, pl: PL, pt: BR, es: AR, tr: TR, ar: EG, id: ID, hi: IN, ja: JP}
+  min_title_similarity: 0.8
+  min_languages_agree: 8
+
+# Weather points per country (largest GeoNames cities) and climatology base period.
+climate:
+  n_weather_points: 8
+  climatology_start: 1991-01-01
+  climatology_end: 2020-12-31
+
+# Supplementary analysis (post hoc, not pre-registered): one extra topic,
+# analysed with the Phase 2 methods against the stored placebo results. Not part of topics.yaml,
+# so it does not enter the Phase 1 or Phase 2 counts. Entity chosen by hand from getTopTopics in
+# 11 languages (docs/sources.md). One pull per day; rerun the pull on later days for up to
+# max_pulls pulls, as in the main design.
+supplementary:
+  topic: sex
+  label: Human sexual activity
+  entity_mid: /m/08_4ns
+  max_pulls: 5
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_external: data/external
+  duckdb: data/processed/cuffing.duckdb
+  results: results
